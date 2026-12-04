@@ -1,0 +1,48 @@
+{% extends "app/layout.html" %}
+{% load static %}
+{% block vendor_styles %}
+<link rel="stylesheet" href="{% static 'app/bootstrap/bootstrap.min.css' %}">
+{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <h1>Мир<br>Фотографии</h1>
+        <p>Учимся видеть свет, выстраивать композицию и рассказывать истории без слов.</p>
+        <a class="button" href="{% url 'about' %}">С чего начать <span aria-hidden="true">→</span></a>
+    </div>
+    <div id="photoCarousel" class="cover carousel slide" role="region" aria-label="Фотогалерея" data-bs-interval="false">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="{% static 'app/content/photo1.jpg' %}" alt="Пейзаж с традиционной архитектурой">
+            </div>
+            <div class="carousel-item">
+                <img class="portrait-slide" src="{% static 'app/content/photo2.jpg' %}" alt="Портрет Грейс Хоппер">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'app/content/photo3.jpg' %}" alt="Цветок крупным планом">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev" aria-label="Предыдущий кадр">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#photoCarousel" data-bs-slide="next" aria-label="Следующий кадр">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Кадр 1"></button>
+            <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="1" aria-label="Кадр 2"></button>
+            <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="2" aria-label="Кадр 3"></button>
+        </div>
+    </div>
+    <script defer src="{% static 'app/bootstrap/bootstrap.bundle.min.js' %}"></script>
+</section>
+<section aria-labelledby="genres">
+    <h2 id="genres">Жанры фотографии</h2>
+    <dl class="genre-grid">
+        <div><dt>Пейзаж</dt><dd>Выберите точку съёмки и проследите, как свет меняет рельеф и цвет.</dd></div>
+        <div><dt>Портрет</dt><dd>Найдите мягкий свет у окна и наведите резкость на глаза человека.</dd></div>
+        <div><dt>Уличная съёмка</dt><dd>Присмотритесь к жестам людей, отражениям в витринах и ритму улицы.</dd></div>
+        <div><dt>Макросъёмка</dt><dd>Подойдите ближе, чтобы передать фактуру листа или детали цветка.</dd></div>
+    </dl>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "app/layout.html" %}
+{% block content %}
+<section class="journal">
+    <h1>Блог фотографа</h1>
+    {% if user.is_staff and perms.app.add_blog %}
+    <a class="button" href="{% url 'new_post' %}">Добавить статью</a>
+    {% endif %}
+    {% for post in posts %}
+    <article class="entry">
+        <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j E Y" }}</time>
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.summary }}</p>
+        <a href="{% url 'blogpost' parameter=post.id %}" aria-label="Читать далее — {{ post.title }}">Читать далее</a>
+    </article>
+    {% empty %}<p>Статьи пока не опубликованы.</p>{% endfor %}
+</section>
+{% endblock %}

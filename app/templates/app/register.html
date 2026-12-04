@@ -1,0 +1,12 @@
+{% extends "app/layout.html" %}
+{% block content %}
+<section class="container feedback account-page">
+    <h1>Регистрация</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% include "app/account_fields.html" %}
+        <button class="account-submit" type="submit">Зарегистрироваться</button>
+    </form>
+    <p>Уже есть учётная запись? <a href="{% url 'login' %}">Войти</a></p>
+</section>
+{% endblock %}

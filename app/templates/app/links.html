@@ -1,0 +1,27 @@
+{% extends "app/layout.html" %}
+{% load static %}
+{% block content %}
+<section class="container resources">
+    <h1>Полезные ресурсы для фотографов</h1>
+    <p>Собрали для вас список проверенных платформ для вдохновения и обучения. Каждый ресурс откроется в новой вкладке.</p>
+    <article class="link-block">
+        <h2><a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">
+            <img src="{% static 'app/content/unsplash.png' %}" alt="">Unsplash <span aria-hidden="true">↗</span>
+        </a></h2>
+        <p>Подборки фотографий для поиска референсов. Сравните, как разные авторы снимают один и тот же сюжет.</p>
+    </article>
+    <article class="link-block">
+        <h2><a href="https://500px.com/" target="_blank" rel="noopener noreferrer">
+            <img src="{% static 'app/content/500px.png' %}" alt="">500px <span aria-hidden="true">↗</span>
+        </a></h2>
+        <p>Сообщество фотографов. Здесь можно публиковать свои работы и изучать портфолио других авторов.</p>
+    </article>
+    <article class="link-block">
+        <h2><a href="https://www.adobe.com/products/photoshop.html" target="_blank" rel="noopener noreferrer">
+            <img src="{% static 'app/content/photoshop.png' %}" alt="">Adobe Photoshop <span aria-hidden="true">↗</span>
+        </a></h2>
+        <p>Официальный сайт редактора для обработки фотографий. Узнайте, как работают ретушь, маски и коррекция цвета.</p>
+    </article>
+    <a class="back" href="{% url 'home' %}">← Вернуться на главную страницу</a>
+</section>
+{% endblock %}

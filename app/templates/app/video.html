@@ -1,0 +1,24 @@
+{% extends "app/layout.html" %}
+{% load static %}
+{% block content %}
+{% get_media_prefix as media %}
+<section class="journal">
+    <h1>Видео</h1>
+    <div class="video-list">
+        <section>
+            <h2>Макросъёмка цветка</h2>
+            <video controls playsinline preload="metadata" aria-label="Макросъёмка цветка">
+                <source src="{{ media }}videos/flower.mp4" type="video/mp4">
+                <a href="{{ media }}videos/flower.mp4">Скачать видео</a>
+            </video>
+        </section>
+        <section>
+            <h2>Движение городской улицы</h2>
+            <video controls playsinline preload="metadata" aria-label="Движение городской улицы">
+                <source src="{{ media }}videos/street.mp4" type="video/mp4">
+                <a href="{{ media }}videos/street.mp4">Скачать видео</a>
+            </video>
+        </section>
+    </div>
+</section>
+{% endblock %}

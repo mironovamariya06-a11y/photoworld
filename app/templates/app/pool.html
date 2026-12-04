@@ -1,0 +1,69 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block extra_head %}
+    {% if form != None %}
+        <script src="{% static 'app/scripts/jquery.min.js' %}"></script>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="container feedback">
+    {% if form != None %}
+        <h1>Обратная связь</h1>
+        <p>Оцените материалы «Мира Фотографии» и подскажите, о чём написать дальше.</p>
+        <form id="feedback-form" method="post" action="{% url 'pool' %}">
+            {% csrf_token %}
+            {% if form.errors %}
+                <p class="form-warning" role="alert">Проверьте поля, рядом с которыми указана ошибка.</p>
+            {% endif %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="feedback-field">
+                    {% if field.use_fieldset %}
+                        <fieldset>
+                            <legend>{{ field.label }}{% if not field.field.required %} <small>(необязательно)</small>{% endif %}</legend>
+                            {{ field }}
+                            {{ field.errors }}
+                        </fieldset>
+                    {% else %}
+                        <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <small>(необязательно)</small>{% endif %}</label>
+                        {% if field.help_text %}<p class="hint" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+                        {{ field }}
+                        {{ field.errors }}
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" id="send-feedback">Отправить отзыв</button>
+        </form>
+        <script>
+            const button = $("#send-feedback");
+            button.on("mouseenter", function () {
+                $(this).css("color", "#ffda84");
+            });
+            button.on("mouseleave", function () {
+                $(this).css("color", "");
+            });
+
+            const fields = $("#feedback-form").find("input:visible, select, textarea");
+            fields.on("focus", function () {
+                $(this).css("background-color", "#fff1c9");
+                $(this).closest("label").css("background-color", "#fff1c9");
+            });
+            fields.on("blur", function () {
+                $(this).css("background-color", "");
+                $(this).closest("label").css("background-color", "");
+            });
+        </script>
+    {% else %}
+        <h1>Спасибо за отзыв, {{ name }}!</h1>
+        <h2>Ваши ответы</h2>
+        <dl class="feedback-summary">
+            {% for question, answer in data.items %}
+                <div><dt>{{ question }}</dt><dd>{{ answer }}</dd></div>
+            {% endfor %}
+        </dl>
+        <a class="button" href="{% url 'pool' %}">Заполнить ещё один отзыв</a>
+    {% endif %}
+</section>
+{% endblock %}

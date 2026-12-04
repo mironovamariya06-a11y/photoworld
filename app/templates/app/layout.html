@@ -1,0 +1,50 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} — Мир Фотографии</title>
+    <link rel="icon" href="{% static 'app/content/logo.png' %}">
+    {% block vendor_styles %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'app/content/site.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="masthead">
+        <div class="wrap header-inner">
+            <a class="brand" href="{% url 'home' %}" aria-label="Мир Фотографии — на главную">
+                <img src="{% static 'app/content/logo.png' %}" width="42" height="42" alt="">
+                <span>Мир Фотографии</span>
+            </a>
+            <nav aria-label="Основное меню">
+                <ul>
+                    <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Главная</a></li>
+                    <li><a href="{% url 'blog' %}" {% if request.resolver_match.url_name == 'blog' or request.resolver_match.url_name == 'blogpost' %}aria-current="page"{% endif %}>Блог</a></li>
+                    <li><a href="{% url 'video' %}" {% if request.resolver_match.url_name == 'video' %}aria-current="page"{% endif %}>Видео</a></li>
+                    <li><a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>О сайте</a></li>
+                    <li><a href="{% url 'links' %}" {% if request.resolver_match.url_name == 'links' %}aria-current="page"{% endif %}>Полезные ресурсы</a></li>
+                    <li><a href="{% url 'pool' %}" {% if request.resolver_match.url_name == 'pool' %}aria-current="page"{% endif %}>Обратная связь</a></li>
+                </ul>
+            </nav>
+            <nav class="account-menu" aria-label="Учётная запись">
+                {% if user.is_authenticated %}
+                    <span class="account-name">{{ user.username }}</span>
+                    {% if user.is_staff %}<a href="{% url 'admin:index' %}">Администрирование</a>{% endif %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'register' %}" {% if request.resolver_match.url_name == 'register' %}aria-current="page"{% endif %}>Регистрация</a>
+                    <a href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}>Вход</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main class="wrap">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="wrap footer-text"><small>© {% now 'Y' %} Мир Фотографии</small></footer>
+</body>
+</html>

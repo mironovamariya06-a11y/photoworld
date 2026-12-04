@@ -1,0 +1,34 @@
+{% extends "app/layout.html" %}
+{% load static %}
+{% block vendor_styles %}
+<link rel="stylesheet" href="{% static 'app/bootstrap/bootstrap.min.css' %}">
+{% endblock %}
+{% block content %}
+<article class="container">
+    <h1 id="main-title">Добро пожаловать в Мир Фотографии!</h1>
+    <img src="{% static 'app/content/photo1.jpg' %}" alt="Красивый пейзаж" class="img-left">
+    <p>Наш сайт посвящен искусству фотографии. Здесь мы делимся секретами создания идеальных кадров, обсуждаем технику и вдохновляемся работами известных мастеров. <em>Фотография</em> — это не просто фиксация реальности, это способ рассказать историю без слов.</p>
+    <aside class="info-box">
+        <strong>С чего начать?</strong>
+        <p>Для первых шагов в фотографии вам понадобится недорогая камера или даже смартфон. Главное — научиться видеть свет и выстраивать композицию. Практикуйтесь каждый день.</p>
+    </aside>
+    <h2>Наши основные направления</h2>
+    <img src="{% static 'app/content/photo2.jpg' %}" alt="Портрет" class="img-right">
+    <p>Мы охватываем множество жанров. Независимо от того, любите ли вы снимать природу или портреты, у нас найдутся полезные материалы. Ознакомьтесь с основными жанрами, которые мы освещаем:</p>
+    <div class="nav nav-tabs" role="tablist" aria-label="Жанры фотографии">
+        <button class="nav-link active" id="landscape-tab" data-bs-toggle="tab" data-bs-target="#landscape" type="button" role="tab" aria-controls="landscape" aria-selected="true">Пейзаж</button>
+        <button class="nav-link" id="portrait-tab" data-bs-toggle="tab" data-bs-target="#portrait" type="button" role="tab" aria-controls="portrait" aria-selected="false">Портрет</button>
+        <button class="nav-link" id="street-tab" data-bs-toggle="tab" data-bs-target="#street" type="button" role="tab" aria-controls="street" aria-selected="false">Уличная фотография</button>
+        <button class="nav-link" id="macro-tab" data-bs-toggle="tab" data-bs-target="#macro" type="button" role="tab" aria-controls="macro" aria-selected="false">Макросъёмка</button>
+    </div>
+    <div class="tab-content py-3">
+        <div class="tab-pane active" id="landscape" role="tabpanel" aria-labelledby="landscape-tab" tabindex="0"><p>Включите в кадр передний план. Камень, ветка или дорожка помогут передать глубину пространства.</p></div>
+        <div class="tab-pane" id="portrait" role="tabpanel" aria-labelledby="portrait-tab" tabindex="0"><p>Поставьте человека боком к окну. Наведите резкость на ближний глаз и проследите, как свет ложится на лицо.</p></div>
+        <div class="tab-pane" id="street" role="tabpanel" aria-labelledby="street-tab" tabindex="0"><p>Выберите фон заранее и дождитесь, когда в кадре появится прохожий. Оставьте свободное место по направлению его движения.</p></div>
+        <div class="tab-pane" id="macro" role="tabpanel" aria-labelledby="macro-tab" tabindex="0"><p>Выберите одну деталь цветка и наведите на неё резкость. Слегка измените точку съёмки, чтобы убрать отвлекающие детали с фона.</p></div>
+    </div>
+    <h2>Полезные ресурсы</h2>
+    <p>Хотите найти вдохновение или скачать новые пресеты для обработки? Переходите в наш раздел с <a href="{% url 'links' %}">полезными ссылками</a>.</p>
+</article>
+<script defer src="{% static 'app/bootstrap/bootstrap.bundle.min.js' %}"></script>
+{% endblock %}

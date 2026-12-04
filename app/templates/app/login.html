@@ -1,0 +1,14 @@
+{% extends "app/layout.html" %}
+{% block content %}
+<section class="container feedback account-page">
+    <h1>Вход на сайт</h1>
+    {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+    <form method="post">
+        {% csrf_token %}
+        {% include "app/account_fields.html" %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="account-submit" type="submit">Войти</button>
+    </form>
+    <p>Впервые на сайте? <a href="{% url 'register' %}">Создать учётную запись</a></p>
+</section>
+{% endblock %}
